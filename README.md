@@ -10,7 +10,7 @@ A responsive single-page wedding invitation built with React, TypeScript, and Vi
 
 ## Deployment
 
-Pushing to `main` builds the site with Vite and deploys the `dist` directory to GitHub Pages.
+Set the repository's Pages source to **GitHub Actions** under Settings → Pages. Pushing to `main` then builds the site with Vite and deploys the `dist` directory.
 
 ## Invitation details
 
