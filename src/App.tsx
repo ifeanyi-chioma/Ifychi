@@ -2,8 +2,9 @@ import { useEffect, useRef, useState } from 'react'
 import ugoccieAudio from '../Ugoccie - Achalugo (Official Video).mp3'
 import './App.css'
 
+const PHOTO_COUNT = 11
 const photo = (number: number) =>
-  `https://images.weserv.nl/?url=vai3.com%2Fimages%2FFavson%2Fimg${number}.jpg`
+  `${import.meta.env.BASE_URL}photos/ify${(((number - 1 + 3) % PHOTO_COUNT) + 1)}.png`
 const weddingDate = new Date('2026-12-28T11:00:00+01:00')
 const address = 'Along Kwale-Ozoro Express Way, Kwale, Delta State.'
 const mapsUrl = 'https://maps.app.goo.gl/pqGu5k2D1P9Sx6NR7'
@@ -122,8 +123,8 @@ function App() {
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
       if (event.key === 'Escape') setActivePhoto(null)
-      if (activePhoto !== null && event.key === 'ArrowRight') setActivePhoto((activePhoto % 13) + 1)
-      if (activePhoto !== null && event.key === 'ArrowLeft') setActivePhoto(((activePhoto + 11) % 13) + 1)
+      if (activePhoto !== null && event.key === 'ArrowRight') setActivePhoto((activePhoto % PHOTO_COUNT) + 1)
+      if (activePhoto !== null && event.key === 'ArrowLeft') setActivePhoto(((activePhoto + PHOTO_COUNT - 2) % PHOTO_COUNT) + 1)
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
@@ -184,7 +185,7 @@ function App() {
           <p className="section-intro">We are thrilled to invite you to witness the beginning of our new chapter together.</p>
         </div>
         <article className="venue-card reveal">
-          <div className="venue-photo-wrap"><img src={photo(2)} alt="A moment from Chioma and Ifeanyi's story" loading="lazy" /><span className="photo-index">01 / THE DAY</span></div>
+          <div className="venue-photo-wrap"><img src={`${import.meta.env.BASE_URL}photos/ify8.png`} alt="A moment from Chioma and Ifeanyi's story" loading="lazy" /><span className="photo-index">01 / THE DAY</span></div>
           <div className="venue-details">
             <p className="eyebrow">Wedding celebration</p>
             <h3>Transpalodec<br /><em>Hotel and Suites</em></h3>
@@ -220,7 +221,7 @@ function App() {
       <section className="gallery-section">
         <div className="gallery-heading reveal"><p className="eyebrow">A little glimpse</p><h2>Our story, <em>in moments.</em></h2></div>
         <div className="photo-grid">
-          {Array.from({ length: 13 }, (_, index) => index + 1).map((number) => (
+          {Array.from({ length: PHOTO_COUNT }, (_, index) => index + 1).map((number) => (
             <button className={`gallery-image image-${number} reveal`} key={number} onClick={() => setActivePhoto(number)} aria-label={`View photo ${number}`}>
               <img src={photo(number)} alt={`Chioma and Ifeanyi, photograph ${number}`} loading="lazy" />
               <span className="gallery-zoom">↗</span>
@@ -230,7 +231,7 @@ function App() {
       </section>
 
       <section className="countdown-section">
-        <div className="countdown-photo"><img src={photo(13)} alt="Chioma and Ifeanyi" loading="lazy" /></div>
+        <div className="countdown-photo"><img src={photo(PHOTO_COUNT)} alt="Chioma and Ifeanyi" loading="lazy" /></div>
         <div className="countdown-copy reveal"><p className="eyebrow light">Save the date</p><h2>All roads lead<br />to <em>forever.</em></h2>
           <div className="countdown" aria-label="Countdown to December 28, 2026 at 11 AM">
             {[['days', remaining.days], ['hours', remaining.hours], ['minutes', remaining.minutes], ['seconds', remaining.seconds]].map(([label, value]) => <div key={label}><strong>{pad(Number(value))}</strong><span>{label}</span></div>)}
@@ -254,10 +255,10 @@ function App() {
 
       {activePhoto !== null && <div className="lightbox" role="dialog" aria-modal="true" aria-label="Photo gallery" onClick={() => setActivePhoto(null)}>
         <button className="lightbox-close" onClick={() => setActivePhoto(null)} aria-label="Close gallery">×</button>
-        <button className="lightbox-arrow previous" onClick={(event) => { event.stopPropagation(); setActivePhoto((activePhoto + 11) % 13 + 1) }} aria-label="Previous photo">←</button>
+        <button className="lightbox-arrow previous" onClick={(event) => { event.stopPropagation(); setActivePhoto((activePhoto + PHOTO_COUNT - 2) % PHOTO_COUNT + 1) }} aria-label="Previous photo">←</button>
         <img src={photo(activePhoto)} alt={`Chioma and Ifeanyi, photograph ${activePhoto}`} onClick={(event) => event.stopPropagation()} />
-        <button className="lightbox-arrow next" onClick={(event) => { event.stopPropagation(); setActivePhoto(activePhoto % 13 + 1) }} aria-label="Next photo">→</button>
-        <span className="lightbox-count">{pad(activePhoto)} / 13</span>
+        <button className="lightbox-arrow next" onClick={(event) => { event.stopPropagation(); setActivePhoto(activePhoto % PHOTO_COUNT + 1) }} aria-label="Next photo">→</button>
+        <span className="lightbox-count">{pad(activePhoto)} / {PHOTO_COUNT}</span>
       </div>}
     </main>
   )
