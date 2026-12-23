@@ -8,6 +8,10 @@ A responsive single-page wedding invitation built with React, TypeScript, and Vi
 2. Start the development server with `npm run dev`.
 3. Create a production build with `npm run build`.
 
+## Deployment
+
+Pushing to `main` builds the site with Vite and deploys the `dist` directory to GitHub Pages.
+
 ## Invitation details
 
 - Monday, December 28, 2026 at 11:00 AM
