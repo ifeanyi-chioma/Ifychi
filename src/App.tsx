@@ -6,7 +6,7 @@ const photo = (number: number) =>
   `https://images.weserv.nl/?url=vai3.com%2Fimages%2FFavson%2Fimg${number}.jpg`
 const weddingDate = new Date('2026-12-28T11:00:00+01:00')
 const address = 'Along Kwale-Ozoro Express Way, Kwale, Delta State.'
-const mapsUrl = 'https://www.google.com/maps/search/?api=1&query=Transpalodec+Hotel+and+Suites%2C+Along+Kwale-Ozoro+Express+Way%2C+Kwale%2C+Delta+State'
+const mapsUrl = 'https://maps.app.goo.gl/pqGu5k2D1P9Sx6NR7'
 
 function pad(value: number) {
   return String(value).padStart(2, '0')
